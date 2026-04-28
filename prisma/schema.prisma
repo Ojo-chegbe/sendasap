@@ -1,0 +1,57 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ExchangeRate {
+  id        Int      @id @default(autoincrement())
+  rate      Decimal  @db.Decimal(10, 2)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("exchange_rates")
+}
+
+model TrackingRecord {
+  id                Int      @id @default(autoincrement())
+  trackingId        String   @unique @map("tracking_id") @db.VarChar(50)
+  customerName      String   @map("customer_name") @db.VarChar(255)
+  shipmentType      String   @map("shipment_type") @db.VarChar(100)
+  origin            String   @db.VarChar(255)
+  destination       String   @db.VarChar(255)
+  estimatedDelivery DateTime @map("estimated_delivery") @db.Date
+  currentStatus     String   @map("current_status") @db.VarChar(100)
+  statusHistory     Json     @default("[]") @map("status_history")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("tracking_records")
+}
+
+model RateCard {
+  id                Int      @id @default(autoincrement())
+  title             String   @db.VarChar(255)
+  description       String?  @db.Text
+  originCountry     String   @map("origin_country") @db.VarChar(100)
+  destinationCountry String  @map("destination_country") @db.VarChar(100)
+  isTwoWay          Boolean  @default(false) @map("is_two_way")
+  serviceType       String   @map("service_type") @db.VarChar(100)
+  modeOfShipment    String   @map("mode_of_shipment") @db.VarChar(50)
+  rateItems         Json     @default("[]") @map("rate_items")
+  exchangeRate      Decimal? @map("exchange_rate") @db.Decimal(10, 2)
+  validityPeriod    String?  @map("validity_period") @db.VarChar(255)
+  notes             String?  @db.Text
+  isActive          Boolean  @default(true) @map("is_active")
+  displayOrder      Int      @default(0) @map("display_order")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("rate_cards")
+}
