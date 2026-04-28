@@ -44,7 +44,8 @@ const RatesPage = () => {
       setRateCards(cards.length > 0 ? cards : FALLBACK_RATES);
     } catch (err) {
       console.error(err);
-      setError('Failed to load rates. Please try again later.');
+      setRateCards(FALLBACK_RATES);
+      setError(null);
     } finally {
       setLoading(false);
     }
